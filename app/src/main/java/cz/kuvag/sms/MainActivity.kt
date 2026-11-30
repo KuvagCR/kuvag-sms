@@ -845,7 +845,7 @@ class MainActivity : Activity() {
                     failed = nextFailed
                 )
             },
-            2000L
+            10000L
         )
     }
 
