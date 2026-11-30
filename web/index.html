@@ -25,9 +25,12 @@
   --amber:#94651a;
   --amber-bg:#fff5df;
   --red:#a13838;
+  --red-bg:#fff0f0;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
@@ -38,7 +41,7 @@ body{
 
 header{
   background:linear-gradient(115deg,var(--wine-dark),var(--wine));
-  color:white;
+  color:#fff;
   padding:20px max(20px,calc((100vw - 1160px)/2));
   display:flex;
   align-items:center;
@@ -153,6 +156,15 @@ main{
   padding:18px 19px;
 }
 
+.tag{
+  font-size:11px;
+  background:#f3eff1;
+  color:#685c63;
+  border-radius:6px;
+  padding:4px 7px;
+  white-space:nowrap;
+}
+
 .file-box{
   border:1px dashed #cbbbc1;
   background:#fcf9fa;
@@ -186,7 +198,7 @@ main{
   border:0;
   border-radius:9px;
   background:var(--wine);
-  color:white;
+  color:#fff;
   padding:10px 14px;
   font-weight:700;
   cursor:pointer;
@@ -220,7 +232,7 @@ main{
 .load-status.error{
   display:block;
   color:var(--red);
-  background:#fff0f0;
+  background:var(--red-bg);
   border:1px solid #efcccc;
 }
 
@@ -318,13 +330,11 @@ main{
   color:var(--muted);
 }
 
-.tag{
-  font-size:11px;
-  background:#f3eff1;
-  color:#685c63;
-  border-radius:6px;
-  padding:4px 7px;
-  white-space:nowrap;
+.empty{
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
 }
 
 textarea{
@@ -382,7 +392,7 @@ button{
   border:0;
   border-radius:9px;
   background:var(--wine);
-  color:white;
+  color:#fff;
   padding:12px 17px;
   font-weight:700;
   cursor:pointer;
@@ -400,11 +410,15 @@ button{
 
 .secondary{
   border:1px solid var(--line);
-  background:white;
+  background:#fff;
   border-radius:9px;
   padding:9px 12px;
   cursor:pointer;
   color:var(--ink);
+}
+
+.download-button{
+  width:auto;
 }
 
 .note{
@@ -440,13 +454,6 @@ button{
   display:block;
   color:var(--muted);
   font-size:11px;
-}
-
-.empty{
-  padding:24px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
 }
 
 footer{
@@ -509,6 +516,7 @@ dialog::backdrop{
   justify-content:flex-end;
   gap:9px;
   margin-top:16px;
+  flex-wrap:wrap;
 }
 
 @media(max-width:760px){
@@ -555,6 +563,10 @@ dialog::backdrop{
   .tag{
     display:none;
   }
+
+  .modal-actions button{
+    width:100%;
+  }
 }
 </style>
 </head>
@@ -564,13 +576,16 @@ dialog::backdrop{
 <header>
   <div class="brand">
     <div class="logo">K</div>
+
     <div>
       <h1>KUVAG SMS</h1>
       <p>Interní komunikace se zaměstnanci</p>
     </div>
   </div>
 
-  <div id="appStatus" class="status">● Kontakty nenačteny</div>
+  <div id="appStatus" class="status">
+    ● Kontakty nenačteny
+  </div>
 </header>
 
 <main>
@@ -578,11 +593,11 @@ dialog::backdrop{
   <div class="intro">
     <div>
       <h2>Nová SMS</h2>
-      <p>Načti kontakty, vyber příjemce a připrav zprávu.</p>
+      <p>Načti kontakty, vyber příjemce a připrav zprávu pro telefon.</p>
     </div>
 
     <div class="demo">
-      Kontakty se načtou pouze do tohoto prohlížeče.
+      Kontakty se zpracují pouze v tomto prohlížeči.
     </div>
   </div>
 
@@ -593,12 +608,15 @@ dialog::backdrop{
       <div class="panel-head">
         <div>
           <h3>Příjemci</h3>
+
           <div class="sub">
             Zdroj: SMS_Kontakty.xlsx
           </div>
         </div>
 
-        <span class="tag">Lokální načtení</span>
+        <span class="tag">
+          Lokální načtení
+        </span>
       </div>
 
       <div class="panel-body">
@@ -610,8 +628,8 @@ dialog::backdrop{
           </div>
 
           <div class="file-description">
-            Vyber soubor SMS_Kontakty.xlsx. Soubor se nikam neodesílá
-            a jeho obsah se neukládá na GitHub.
+            Vyber soubor SMS_Kontakty.xlsx. Soubor ani telefonní čísla
+            se neukládají do GitHubu.
           </div>
 
           <div class="file-row">
@@ -654,7 +672,9 @@ dialog::backdrop{
             aria-label="Filtrovat středisko"
             disabled
           >
-            <option value="">Všechna střediska</option>
+            <option value="">
+              Všechna střediska
+            </option>
           </select>
 
         </div>
@@ -677,11 +697,9 @@ dialog::backdrop{
         </div>
 
         <div id="people" class="people">
-
           <div class="empty">
             Nejprve načti soubor SMS_Kontakty.xlsx.
           </div>
-
         </div>
 
       </div>
@@ -690,14 +708,13 @@ dialog::backdrop{
     <section class="panel">
 
       <div class="panel-head">
-
         <div>
           <h3>Text zprávy</h3>
+
           <div class="sub">
             Připrav zprávu k odeslání
           </div>
         </div>
-
       </div>
 
       <div class="panel-body">
@@ -741,9 +758,9 @@ dialog::backdrop{
         </button>
 
         <p class="note">
-          Tento krok pouze připraví a zkontroluje rozesílku.
-          Web zatím není propojený s Android telefonem a sám SMS
-          neodešle.
+          Po kontrole vytvoří web soubor KUVAG_SMS.json.
+          Tento soubor následně načteš v aplikaci KUVAG SMS v telefonu.
+          Samotný web SMS neodesílá.
         </p>
 
         <div class="device">
@@ -751,9 +768,11 @@ dialog::backdrop{
           <span class="dot"></span>
 
           <div>
-            <strong>Telefon zatím není připojen</strong>
+            <strong>Odeslání proběhne v telefonu</strong>
+
             <span>
-              Odeslání přes služební SIM 2 doplníme v dalším kroku.
+              Android aplikace znovu ověří T-Mobile ve slotu 2
+              a vyžádá závěrečné potvrzení.
             </span>
           </div>
 
@@ -776,8 +795,8 @@ dialog::backdrop{
     <h3>Kontrola zprávy</h3>
 
     <p>
-      Zkontroluj počet příjemců a text. V této verzi se zpráva
-      ještě neodešle.
+      Zkontroluj počet příjemců a text. Tlačítko
+      „Připravit pro telefon“ pouze stáhne soubor KUVAG_SMS.json.
     </p>
 
     <div
@@ -797,26 +816,67 @@ dialog::backdrop{
         Zavřít
       </button>
 
+      <button
+        id="downloadBatch"
+        class="primary download-button"
+        type="button"
+      >
+        Připravit pro telefon
+      </button>
+
     </div>
 
   </div>
 </dialog>
 
 <script>
-const excelFile = document.getElementById("excelFile");
-const fileName = document.getElementById("fileName");
-const loadStatus = document.getElementById("loadStatus");
-const peopleElement = document.getElementById("people");
-const search = document.getElementById("search");
-const center = document.getElementById("center");
-const toggleAll = document.getElementById("toggleAll");
-const visibleCount = document.getElementById("visibleCount");
-const selectedCount = document.getElementById("selectedCount");
-const message = document.getElementById("message");
-const chars = document.getElementById("chars");
-const preview = document.getElementById("preview");
-const sendSummary = document.getElementById("sendSummary");
-const appStatus = document.getElementById("appStatus");
+const excelFile =
+  document.getElementById("excelFile");
+
+const fileName =
+  document.getElementById("fileName");
+
+const loadStatus =
+  document.getElementById("loadStatus");
+
+const peopleElement =
+  document.getElementById("people");
+
+const search =
+  document.getElementById("search");
+
+const center =
+  document.getElementById("center");
+
+const toggleAll =
+  document.getElementById("toggleAll");
+
+const visibleCount =
+  document.getElementById("visibleCount");
+
+const selectedCount =
+  document.getElementById("selectedCount");
+
+const message =
+  document.getElementById("message");
+
+const chars =
+  document.getElementById("chars");
+
+const preview =
+  document.getElementById("preview");
+
+const sendSummary =
+  document.getElementById("sendSummary");
+
+const appStatus =
+  document.getElementById("appStatus");
+
+const previewDialog =
+  document.getElementById("previewDialog");
+
+const downloadBatch =
+  document.getElementById("downloadBatch");
 
 let contacts = [];
 
@@ -871,33 +931,39 @@ function escapeHtml(value) {
 }
 
 function rebuildCenters() {
-  const currentValue = center.value;
+  const previousValue = center.value;
 
-  const centers = [...new Set(
-    contacts
-      .map(contact => contact.center)
-      .filter(Boolean)
-  )].sort((a, b) => a.localeCompare(b, "cs"));
+  const centers = [
+    ...new Set(
+      contacts
+        .map(contact => contact.center)
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b, "cs"));
 
   center.innerHTML =
     '<option value="">Všechna střediska</option>';
 
   centers.forEach(centerName => {
     const option = document.createElement("option");
+
     option.value = centerName;
     option.textContent = centerName;
+
     center.appendChild(option);
   });
 
-  if (centers.includes(currentValue)) {
-    center.value = currentValue;
+  if (centers.includes(previousValue)) {
+    center.value = previousValue;
   }
 }
 
 function renderContacts() {
   if (!contacts.length) {
     peopleElement.innerHTML =
-      '<div class="empty">Nebyly načteny žádné kontakty s platným telefonním číslem.</div>';
+      '<div class="empty">' +
+      'Nebyly načteny žádné kontakty s platným telefonním číslem.' +
+      '</div>';
 
     updateSummary();
     return;
@@ -907,51 +973,61 @@ function renderContacts() {
 
   if (!visible.length) {
     peopleElement.innerHTML =
-      '<div class="empty">Nikdo neodpovídá zadanému filtru.</div>';
+      '<div class="empty">' +
+      'Nikdo neodpovídá zadanému filtru.' +
+      '</div>';
 
     updateSummary();
     return;
   }
 
-  peopleElement.innerHTML = visible.map(contact => `
-    <label class="person">
-      <input
-        type="checkbox"
-        class="recipient"
-        data-id="${escapeHtml(contact.id)}"
-        ${contact.selected ? "checked" : ""}
-      >
+  peopleElement.innerHTML =
+    visible.map(contact => `
+      <label class="person">
 
-      <span class="person-main">
-        <span class="person-name">
-          ${escapeHtml(contact.name)}
+        <input
+          type="checkbox"
+          class="recipient"
+          data-id="${escapeHtml(contact.id)}"
+          ${contact.selected ? "checked" : ""}
+        >
+
+        <span class="person-main">
+
+          <span class="person-name">
+            ${escapeHtml(contact.name)}
+          </span>
+
+          <span class="person-meta">
+            Os. č. ${escapeHtml(contact.personalNumber)}
+            · ${escapeHtml(contact.phone)}
+          </span>
+
         </span>
 
-        <span class="person-meta">
-          Os. č. ${escapeHtml(contact.personalNumber)}
-          · ${escapeHtml(contact.phone)}
+        <span class="tag">
+          ${escapeHtml(contact.center || "Bez střediska")}
         </span>
-      </span>
 
-      <span class="tag">
-        ${escapeHtml(contact.center || "Bez střediska")}
-      </span>
-    </label>
-  `).join("");
+      </label>
+    `).join("");
 
-  document.querySelectorAll(".recipient").forEach(checkbox => {
-    checkbox.addEventListener("change", event => {
-      const contact = contacts.find(item =>
-        item.id === event.target.dataset.id
-      );
+  document
+    .querySelectorAll(".recipient")
+    .forEach(checkbox => {
 
-      if (contact) {
-        contact.selected = event.target.checked;
-      }
+      checkbox.addEventListener("change", event => {
+        const contact = contacts.find(item =>
+          item.id === event.target.dataset.id
+        );
 
-      updateSummary();
+        if (contact) {
+          contact.selected = event.target.checked;
+        }
+
+        updateSummary();
+      });
     });
-  });
 
   updateSummary();
 }
@@ -965,12 +1041,20 @@ function applyFilters() {
 
   contacts.forEach(contact => {
     const searchText =
-      `${contact.name} ${contact.personalNumber} ${contact.phone}`
-        .toLocaleLowerCase("cs-CZ");
+      (
+        contact.name +
+        " " +
+        contact.personalNumber +
+        " " +
+        contact.phone
+      ).toLocaleLowerCase("cs-CZ");
 
     contact.visible =
       searchText.includes(query) &&
-      (!selectedCenter || contact.center === selectedCenter);
+      (
+        !selectedCenter ||
+        contact.center === selectedCenter
+      );
   });
 
   renderContacts();
@@ -980,7 +1064,8 @@ function updateSummary() {
   const chosen = selectedContacts().length;
   const visible = visibleContacts().length;
 
-  selectedCount.textContent = chosen.toLocaleString("cs-CZ");
+  selectedCount.textContent =
+    chosen.toLocaleString("cs-CZ");
 
   visibleCount.textContent =
     contacts.length
@@ -996,12 +1081,15 @@ function updateSummary() {
   if (!contacts.length) {
     sendSummary.innerHTML =
       "Kontakty zatím<br>nejsou načtené";
+
   } else if (!chosen) {
     sendSummary.innerHTML =
       "Vyber alespoň<br>jednoho příjemce";
+
   } else {
     sendSummary.innerHTML =
-      `Připraveno pro<br>${chosen.toLocaleString("cs-CZ")} příjemců`;
+      `Připraveno pro<br>` +
+      `${chosen.toLocaleString("cs-CZ")} příjemců`;
   }
 }
 
@@ -1013,28 +1101,40 @@ excelFile.addEventListener("change", async event => {
   }
 
   fileName.textContent = file.name;
-  showStatus("Načítám a kontroluji kontakty…", "success");
+
+  showStatus(
+    "Načítám a kontroluji kontakty…",
+    "success"
+  );
 
   try {
-    const arrayBuffer = await file.arrayBuffer();
+    const arrayBuffer =
+      await file.arrayBuffer();
 
-    const workbook = XLSX.read(arrayBuffer, {
-      type: "array",
-      cellDates: false
-    });
+    const workbook =
+      XLSX.read(arrayBuffer, {
+        type: "array",
+        cellDates: false
+      });
 
     if (!workbook.SheetNames.length) {
-      throw new Error("Sešit neobsahuje žádný list.");
+      throw new Error(
+        "Sešit neobsahuje žádný list."
+      );
     }
 
-    const firstSheetName = workbook.SheetNames[0];
-    const worksheet = workbook.Sheets[firstSheetName];
+    const firstSheetName =
+      workbook.SheetNames[0];
 
-    const rows = XLSX.utils.sheet_to_json(worksheet, {
-      header: 1,
-      defval: "",
-      raw: false
-    });
+    const worksheet =
+      workbook.Sheets[firstSheetName];
+
+    const rows =
+      XLSX.utils.sheet_to_json(worksheet, {
+        header: 1,
+        defval: "",
+        raw: false
+      });
 
     if (rows.length < 2) {
       throw new Error(
@@ -1042,7 +1142,8 @@ excelFile.addEventListener("change", async event => {
       );
     }
 
-    const headers = rows[0].map(normalizeHeader);
+    const headers =
+      rows[0].map(normalizeHeader);
 
     const requiredHeaders = [
       "JMÉNO A PŘÍJMENÍ",
@@ -1051,9 +1152,10 @@ excelFile.addEventListener("change", async event => {
       "STŘEDISKO"
     ];
 
-    const missingHeaders = requiredHeaders.filter(
-      required => !headers.includes(required)
-    );
+    const missingHeaders =
+      requiredHeaders.filter(
+        required => !headers.includes(required)
+      );
 
     if (missingHeaders.length) {
       throw new Error(
@@ -1062,29 +1164,44 @@ excelFile.addEventListener("change", async event => {
       );
     }
 
-    const nameIndex = headers.indexOf("JMÉNO A PŘÍJMENÍ");
-    const personalNumberIndex = headers.indexOf("OS. Č.");
-    const phoneIndex = headers.indexOf("TELEFON");
-    const centerIndex = headers.indexOf("STŘEDISKO");
+    const nameIndex =
+      headers.indexOf("JMÉNO A PŘÍJMENÍ");
 
-    const allRows = rows.slice(1).filter(row =>
-      row.some(value => String(value ?? "").trim() !== "")
-    );
+    const personalNumberIndex =
+      headers.indexOf("OS. Č.");
 
-    const skippedWithoutPhone = [];
-    const skippedInvalidPhone = [];
+    const phoneIndex =
+      headers.indexOf("TELEFON");
+
+    const centerIndex =
+      headers.indexOf("STŘEDISKO");
+
+    const allRows =
+      rows.slice(1).filter(row =>
+        row.some(value =>
+          String(value ?? "").trim() !== ""
+        )
+      );
+
+    let skippedWithoutPhone = 0;
+    let skippedInvalidPhone = 0;
+    let skippedDuplicatePhone = 0;
+
+    const seenPhones =
+      new Set();
 
     contacts = [];
 
     allRows.forEach((row, rowIndex) => {
-      const name = String(row[nameIndex] ?? "").trim();
+      const name =
+        String(row[nameIndex] ?? "").trim();
+
       const personalNumber =
         String(row[personalNumberIndex] ?? "").trim();
 
       const originalPhone =
         String(row[phoneIndex] ?? "").trim();
 
-      const phone = normalizePhone(originalPhone);
       const employeeCenter =
         String(row[centerIndex] ?? "").trim();
 
@@ -1093,14 +1210,24 @@ excelFile.addEventListener("change", async event => {
       }
 
       if (!originalPhone) {
-        skippedWithoutPhone.push(name || personalNumber);
+        skippedWithoutPhone++;
         return;
       }
 
+      const phone =
+        normalizePhone(originalPhone);
+
       if (!isValidPhone(phone)) {
-        skippedInvalidPhone.push(name || personalNumber);
+        skippedInvalidPhone++;
         return;
       }
+
+      if (seenPhones.has(phone)) {
+        skippedDuplicatePhone++;
+        return;
+      }
+
+      seenPhones.add(phone);
 
       contacts.push({
         id: `${personalNumber}-${rowIndex}`,
@@ -1115,7 +1242,8 @@ excelFile.addEventListener("change", async event => {
 
     if (!contacts.length) {
       throw new Error(
-        "V souboru nebyl nalezen žádný kontakt s platným českým telefonním číslem."
+        "V souboru nebyl nalezen žádný kontakt " +
+        "s platným českým telefonním číslem."
       );
     }
 
@@ -1130,19 +1258,30 @@ excelFile.addEventListener("change", async event => {
     toggleAll.disabled = false;
 
     appStatus.textContent =
-      `● Načteno ${contacts.length.toLocaleString("cs-CZ")} kontaktů`;
+      `● Načteno ` +
+      `${contacts.length.toLocaleString("cs-CZ")} kontaktů`;
 
     let statusText =
-      `Načteno ${contacts.length.toLocaleString("cs-CZ")} kontaktů s platným telefonem.`;
+      `Načteno ` +
+      `${contacts.length.toLocaleString("cs-CZ")} ` +
+      `kontaktů s platným telefonem.`;
 
-    if (skippedWithoutPhone.length) {
+    if (skippedWithoutPhone) {
       statusText +=
-        ` Bez telefonu přeskočeno: ${skippedWithoutPhone.length}.`;
+        ` Bez telefonu přeskočeno: ` +
+        `${skippedWithoutPhone}.`;
     }
 
-    if (skippedInvalidPhone.length) {
+    if (skippedInvalidPhone) {
       statusText +=
-        ` Neplatných telefonů přeskočeno: ${skippedInvalidPhone.length}.`;
+        ` Neplatných telefonů přeskočeno: ` +
+        `${skippedInvalidPhone}.`;
+    }
+
+    if (skippedDuplicatePhone) {
+      statusText +=
+        ` Duplicitních telefonů přeskočeno: ` +
+        `${skippedDuplicatePhone}.`;
     }
 
     showStatus(statusText, "success");
@@ -1156,10 +1295,13 @@ excelFile.addEventListener("change", async event => {
     center.disabled = true;
     toggleAll.disabled = true;
 
-    appStatus.textContent = "● Chyba načtení kontaktů";
+    appStatus.textContent =
+      "● Chyba načtení kontaktů";
 
     peopleElement.innerHTML =
-      '<div class="empty">Kontakty se nepodařilo načíst.</div>';
+      '<div class="empty">' +
+      'Kontakty se nepodařilo načíst.' +
+      '</div>';
 
     showStatus(
       error instanceof Error
@@ -1172,12 +1314,24 @@ excelFile.addEventListener("change", async event => {
   }
 });
 
-search.addEventListener("input", applyFilters);
-center.addEventListener("change", applyFilters);
-message.addEventListener("input", updateSummary);
+search.addEventListener(
+  "input",
+  applyFilters
+);
+
+center.addEventListener(
+  "change",
+  applyFilters
+);
+
+message.addEventListener(
+  "input",
+  updateSummary
+);
 
 toggleAll.addEventListener("click", () => {
-  const visible = visibleContacts();
+  const visible =
+    visibleContacts();
 
   const allSelected =
     visible.length > 0 &&
@@ -1191,24 +1345,119 @@ toggleAll.addEventListener("click", () => {
 });
 
 preview.addEventListener("click", () => {
-  const chosen = selectedContacts();
+  const chosen =
+    selectedContacts();
 
-  document.getElementById("previewRecipients").textContent =
-    `Příjemci: ${chosen.length}\n\n` +
-    chosen.map(contact =>
-      `${contact.name} · ${contact.phone}`
-    ).join("\n");
+  document
+    .getElementById("previewRecipients")
+    .textContent =
+      `Příjemci: ${chosen.length}\n\n` +
+      chosen
+        .map(contact =>
+          `${contact.name} · ${contact.phone}`
+        )
+        .join("\n");
 
-  document.getElementById("previewText").textContent =
-    message.value.trim();
+  document
+    .getElementById("previewText")
+    .textContent =
+      message.value.trim();
 
-  document.getElementById("previewDialog").showModal();
+  previewDialog.showModal();
 });
 
-document.getElementById("closePreview")
+document
+  .getElementById("closePreview")
   .addEventListener("click", () => {
-    document.getElementById("previewDialog").close();
+    previewDialog.close();
   });
+
+downloadBatch.addEventListener("click", () => {
+  const chosen =
+    selectedContacts();
+
+  if (!chosen.length) {
+    alert(
+      "Není vybrán žádný příjemce."
+    );
+
+    return;
+  }
+
+  const smsText =
+    message.value.trim();
+
+  if (!smsText) {
+    alert(
+      "Text SMS je prázdný."
+    );
+
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Připravit soubor pro telefon?\n\n" +
+    "Příjemci: " + chosen.length + "\n" +
+    "Délka zprávy: " + smsText.length + " znaků\n\n" +
+    "Tento krok SMS ještě neodešle."
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  const batch = {
+    version: 1,
+    createdAt: new Date().toISOString(),
+    message: smsText,
+    recipients: chosen.map(contact => ({
+      name: contact.name,
+      personalNumber: contact.personalNumber,
+      phone: contact.phone
+    }))
+  };
+
+  const json =
+    JSON.stringify(batch, null, 2);
+
+  const blob =
+    new Blob(
+      [json],
+      {
+        type:
+          "application/json;charset=utf-8"
+      }
+    );
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const link =
+    document.createElement("a");
+
+  link.href = url;
+  link.download = "KUVAG_SMS.json";
+
+  document.body.appendChild(link);
+
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+  previewDialog.close();
+
+  alert(
+    "Rozesílka pro " +
+    chosen.length +
+    " příjemců byla připravena.\n\n" +
+    "Soubor KUVAG_SMS.json nyní přenes do telefonu. " +
+    "V aplikaci KUVAG SMS zvol " +
+    "„Načíst připravenou rozesílku“."
+  );
+});
 
 updateSummary();
 </script>
