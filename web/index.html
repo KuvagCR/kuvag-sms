@@ -758,7 +758,7 @@ dialog::backdrop{
         </button>
 
         <p class="note">
-          Po kontrole vytvoří web soubor KUVAG_SMS.json.
+          Po kontrole vytvoří web soubor KUVAG_SMS.txt.
           Tento soubor následně načteš v aplikaci KUVAG SMS v telefonu.
           Samotný web SMS neodesílá.
         </p>
@@ -796,7 +796,7 @@ dialog::backdrop{
 
     <p>
       Zkontroluj počet příjemců a text. Tlačítko
-      „Připravit pro telefon“ pouze stáhne soubor KUVAG_SMS.json.
+      „Připravit pro telefon“ pouze stáhne soubor KUVAG_SMS.txt.
     </p>
 
     <div
@@ -1425,7 +1425,7 @@ downloadBatch.addEventListener("click", () => {
       [json],
       {
         type:
-          "application/json;charset=utf-8"
+          "text/plain;charset=utf-8"
       }
     );
 
@@ -1436,7 +1436,7 @@ downloadBatch.addEventListener("click", () => {
     document.createElement("a");
 
   link.href = url;
-  link.download = "KUVAG_SMS.json";
+  link.download = "KUVAG_SMS.txt";
 
   document.body.appendChild(link);
 
@@ -1453,7 +1453,7 @@ downloadBatch.addEventListener("click", () => {
     "Rozesílka pro " +
     chosen.length +
     " příjemců byla připravena.\n\n" +
-    "Soubor KUVAG_SMS.json nyní přenes do telefonu. " +
+    "Soubor KUVAG_SMS.txt nyní přenes do telefonu. " +
     "V aplikaci KUVAG SMS zvol " +
     "„Načíst připravenou rozesílku“."
   );
